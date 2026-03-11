@@ -1,11 +1,36 @@
-<div align="center">
+# CarePoint Hospital Management System
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A simple and efficient hospital website for patient appointments and administrative management.
 
-  <h1>Built with AI Studio</h2>
+## 1. Project Explanation
+CarePoint Hospital is a full-stack web application designed to bridge the gap between patients and healthcare providers. 
+- **Patients** can browse specialized doctors, view their availability, and book appointments through a streamlined form.
+- **Administrators** have access to a secure dashboard to manage the hospital's medical staff and oversee all incoming appointments.
+- The project emphasizes **User Experience** with smooth animations, a clean "Medical/Clean" aesthetic, and responsive design for all devices.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## 2. Technology Stack
+- **Frontend**: React 19, Tailwind CSS 4, Motion (for animations), Lucide React (icons).
+- **Backend**: Node.js with Express.
+- **Database**: SQLite (via `better-sqlite3`) for lightweight, persistent storage.
+- **Tooling**: Vite for fast development and building.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## 3. Database Structure (schema.sql)
+The system uses two primary tables:
+- `doctors`: `id`, `name`, `specialization`, `available_days`.
+- `appointments`: `id`, `patient_name`, `phone`, `email`, `doctor_id`, `appointment_date`, `message`, `created_at`.
 
-</div>
+## 4. Setup Instructions
+1. **Environment**: Ensure Node.js is installed.
+2. **Installation**: Run `npm install` to install all required dependencies.
+3. **Database Setup**: The database (`hospital.db`) is automatically created and seeded with initial data when you start the server for the first time.
+4. **Running the App**:
+   - Development: `npm run dev`
+   - Production: `npm run build` followed by `npm start`
+5. **Admin Access**:
+   - URL: Navigate to the "Admin Login" page.
+   - Credentials: Username: `admin` | Password: `admin123`
+
+## 5. Source Code Overview
+- `server.ts`: Contains the Express API routes, database initialization logic, and Vite middleware integration.
+- `src/App.tsx`: The main React component containing the routing logic and all page components (Home, Doctors, Appointment, Contact, Admin).
+- `src/index.css`: Global styles and Tailwind configuration.
